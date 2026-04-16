@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package trip;
+
+option java_multiple_files = true;
+option java_package = "com.booking.trip.grpc";
+option java_outer_classname = "TripProto";
+
+service TripService {
+  rpc ValidateTrip(ValidateTripRequest) returns (ValidateTripResponse);
+  rpc GetTripById(GetTripByIdRequest) returns (GetTripByIdResponse);
+}
+
+message ValidateTripRequest {
+  string trip_id = 1;
+  string user_id = 2;
+}
+
+message ValidateTripResponse {
+  bool valid = 1;
+  string destination = 2;
+  string start_date = 3;
+  string end_date = 4;
+}
+
+message GetTripByIdRequest {
+  string trip_id = 1;
+}
+
+message GetTripByIdResponse {
+  string trip_id = 1;
+  string user_id = 2;
+  string destination = 3;
+  string start_date = 4;
+  string end_date = 5;
+  string description = 6;
+  string status = 7;
+}
